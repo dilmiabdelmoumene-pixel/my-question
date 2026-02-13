@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Someone Special</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fff0f3;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            max-width: 400px;
+            width: 90%;
+            transition: all 0.5s ease;
+        }
+
+        .bear-container {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .bear-container img {
+            width: 180px;
+            border-radius: 15px;
+        }
+
+        h1 { color: #ff4d6d; margin-bottom: 20px; font-size: 1.8rem; }
+        p { color: #594d5b; line-height: 1.6; font-size: 1.1rem; }
+
+        .btn {
+            margin-top: 25px;
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .primary-btn { background-color: #ff4d6d; color: white; }
+        .secondary-btn { background-color: #adb5bd; color: white; position: relative; }
+
+        .hidden { display: none; }
+        .fade-in { animation: fadeIn 0.8s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div id="screen1" class="card fade-in">
+        <h1>Hey chaima... ❤️</h1>
+        <p>I know we can't be together in person right now, but every time we talk, the distance feels a little bit smaller. You make me smile more than anyone else, and you wanted a special way to ask you so i made this for you ... </p>
+        <button class="btn primary-btn" onclick="showProposal()">Click to continue</button>
+    </div>
+
+    <div id="screen2" class="card hidden">
+        <div class="bear-container">
+            <img src="https://media.tenor.com/Z766vS9Y_6EAAAAi/mochi-peach-cute-cat.gif" alt="Cute Bear">
+        </div>
+        <h1 id="question">Will you be my girlfriend? 🌹</h1>
+        <p id="subtext">I'd love to make us official.</p>
+        <div style="display: flex; justify-content: center; gap: 15px;">
+            <button id="yesBtn" class="btn primary-btn">Yes!</button>
+            <button id="noBtn" class="btn secondary-btn">No</button>
+        </div>
+    </div>
+
+    <script>
+        function showProposal() {
+            document.getElementById('screen1').classList.add('hidden');
+            document.getElementById('screen2').classList.remove('hidden');
+            document.getElementById('screen2').classList.add('fade-in');
+        }
+
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const question = document.getElementById('question');
+        const subtext = document.getElementById('subtext');
+
+        // The "Runaway" No Button
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        });
+
+        // The "Yes" Celebration
+        yesBtn.addEventListener('click', () => {
+            question.innerText = "Yay! I love you so much ! ❤️";
+            subtext.innerHTML = "I'm so lucky to have you in my life. <br><br> Distance means nothing when you mean everything.";
+            noBtn.style.display = 'none';
+            yesBtn.style.display = 'none';
+            
+            // Start the heart rain
+            setInterval(createHeart, 200);
+        });
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerText = ['❤️', '💖', '✨', '🌸'][Math.floor(Math.random() * 4)];
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            heart.style.zIndex = '1000';
+            document.body.appendChild(heart);
+            
+            const animation = heart.animate([
+                { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                { transform: `translateY(-110vh) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+            ], {
+                duration: Math.random() * 2000 + 3000,
+                easing: 'linear'
+            });
+
+            animation.onfinish = () => heart.remove();
+        }
+    </script>
+</body>
+</html>
